@@ -1,5 +1,7 @@
 # KNN-NCA-Pruning
 
+$\sqrt{x + 1}$
+
 ## Dataset 
 Data is from the [Predicting Employee Attrition](https://www.kaggle.com/competitions/playground-series-s6e12) competition. File `train.csv` contains approximately 700k rows with a mix of categorical and numerical features, the last of which is `attrition` which is the value to predict. 
 
