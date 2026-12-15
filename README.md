@@ -82,7 +82,8 @@ The same embedding methodology as the previous 2 schemes. However, the original 
 The embedding vectors were trained to maximize the NCA objective which is defined as 
 
 $$
-\max_\theta \sum_{i=1}^{N}p_i \t\t\t p_i = \sum_{j\in C_i}p_{ij}
+\max_\theta \sum_{i=1}^{N}p_i 
+p_i = \sum_{j\in C_i}p_{ij}
 $$
 
 where
