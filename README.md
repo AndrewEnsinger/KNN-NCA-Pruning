@@ -12,7 +12,7 @@ The value of `attrition` is 0 or 1. For this project, the task is to predict a v
 *  **MLP_skip_Pruning.ipynb**: training loops for MLP with skip connections at different levels of pruning
 *  **Plotter.ipynb**: used to plot results over training for each level of pruning, and the final comparison between methods at each level of pruning. 
 
-## Breakdown of Each Method 
+## Breakdown of Each Regression Method 
 
 **MLP**: 
 
@@ -52,8 +52,50 @@ optimizer = optim.AdamW(model.parameters(), lr=3e-4, weight_decay=1e-4, betas=(0
 
 **MLP + Skip**: 
 
+The same embedding and training methodology was used. The network was simply updated to have skip connections and batch norm in between each layer. 
+
+```
+def forward(self, x):
+        # EMBEDDING CATEGORICAL AND NUMERICAL INPUTS 
+        ...
+        # PASSING THROUGH NETWORK 
+        ...
+        x = self.in_network(x)
+        x = self.layer1(x) + x
+        x = self.layer2(x) + x 
+        x = self.layer3(x) + x 
+        x = self.out_network(x)
+        return x
+```
+
+where the layers were defined as follows: 
+
+```
+self.layer1 = nn.Sequential(nn.BatchNorm1d(latent_dim), nn.Linear(latent_dim, latent_dim), nn.Mish(), nn.Dropout(p=0.15))
+self.layer2 = nn.Sequential(nn.BatchNorm1d(latent_dim), nn.Linear(latent_dim, latent_dim), nn.Mish(), nn.Dropout(p=0.15))
+self.layer3 = nn.Sequential(nn.BatchNorm1d(latent_dim), nn.Linear(latent_dim, latent_dim), nn.Mish(), nn.Dropout(p=0.15))
+```
+
 **NCA + KNN**: 
 
+The same embedding methodology as the previous 2 schemes. However, the original MLP with no skip connections was modified to produce an embedding vector (dimension 8 in experiments). 
+The embedding vectors were trained to minimize NCA Loss which can be described as: 
+
+
+For calculating AUC, the `KNeighborsClassifier` from `sklearn` was used to predict the probability of class 1 which was then used to label each point. 
+
+```
+knn = KNeighborsClassifier(n_neighbors=1000, metric='euclidean', weights='distance')
+knn.fit(Z_train, ytr)
+preds = knn.predict_proba(Z_val)[:, 1]
+auc = roc_auc_score(yval, preds)
+```
+
+## Iterative Pruning Methodology 
+
+For each network, the full model was trained for 15 epochs 3 times. The best model from amongst the 45 was then pruned by removing 10% of the lowest magnitude weights and the original starting weights were restored to the model. 
+The model was then trained the same way with 10% of its weights pruned after each optimization step. The best of the 45 was pruned to the point of 20% of the weights being removed. 
+This process continued until 90% of the weights were removed. 
 
 
 
