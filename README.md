@@ -14,12 +14,17 @@ The value of `attrition` is 0 or 1. For this project, the task is to predict a v
 
 ## Breakdown of Each Method 
 
+**MLP**: 
+The following input data embedding scheme was inspired by [^1]: 
+For numerical inputs, PBLD Embedding is used to create embedding vectors of length 4. 
+For categorical inputs with fewer than or equal to 8 categories, one-hot encoding is used. 
+For categorical inputs with greater than 8 categories, an embedding layer with 8 dimensions is used. 
+
+**MLP + Skip**: 
+
 **NCA + KNN**: 
 
 
-**MLP**: 
-
-**MLP + Skip**: 
 
 
 ## Training Performance 
@@ -34,3 +39,9 @@ The value of `attrition` is 0 or 1. For this project, the task is to predict a v
 **MLP + Skip**: 
 
 ## Final Results 
+
+
+## Citations
+[^1] David Holzmüller, Léo Grinsztajn, & Ingo Steinwart. (2025). Better by Default: Strong Pre-Tuned MLPs and Boosted Trees on Tabular Data.
+
+
