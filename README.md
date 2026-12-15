@@ -83,11 +83,13 @@ The embedding vectors were trained to maximize the NCA objective which is define
 
 $$
 \max_\theta \sum_{i=1}^{N}p_i 
+$$
 
+$$
 p_i = \sum_{j\in C_i}p_{ij}
 $$
 
-where
+where C_i is the set of all points 
 
 $$
 C_i = \{j : y_j = y_i,\ j\neq i\}
