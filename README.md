@@ -79,7 +79,21 @@ self.layer3 = nn.Sequential(nn.BatchNorm1d(latent_dim), nn.Linear(latent_dim, la
 **NCA + KNN**: 
 
 The same embedding methodology as the previous 2 schemes. However, the original MLP with no skip connections was modified to produce an embedding vector (dimension 8 in experiments). 
-The embedding vectors were trained to minimize NCA Loss which can be described as: 
+The embedding vectors were trained to maximize the NCA objective which is defined as 
+
+$$
+\max_\theta \sum_{i=1}^{N}p_i
+$$
+
+where 
+
+$$
+p_i = \sum_{j\in C_i}p_{ij}
+$$
+
+$$
+C_i = \{j : y_j = y_i,\ j\neq i\}
+$$
 
 $$
 p_{ij} =
