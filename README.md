@@ -89,7 +89,7 @@ $$
 p_i = \sum_{j\in C_i}p_{ij}
 $$
 
-where C_i is the set of all points 
+where $$C_i$$ is the set of all indices in the dataset that share the same label as point i. 
 
 $$
 C_i = \{j : y_j = y_i,\ j\neq i\}
