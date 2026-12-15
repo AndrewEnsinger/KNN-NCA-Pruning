@@ -149,6 +149,8 @@ Plotted below is the best training run across each level of pruning, using the u
 
 <img width="1081" height="632" alt="mlp_skip" src="https://github.com/user-attachments/assets/c5704533-5d52-47b5-a7f6-7d22f1e2c38c" />
 
+The skip connections have caused overfitting to occur sooner and the effects of overfitting at different levels of pruning can be seen.  
+
 **NCA + KNN**: 
 
 Using KNNs to measure AUC is very time consuming so this plot shows the validation loss for different levels of pruning: 
@@ -157,10 +159,15 @@ Using KNNs to measure AUC is very time consuming so this plot shows the validati
 
 The increase in validation loss is most likely due to the network being overparameterized because over 200k parameters were used for a relatively simple task. 
 
-
-
 ## Final Results 
 
+This plot shows the best AUC measurements at different levels of pruning. They all achieve relatively similar results as 1 epoch is sufficient for training and gains are marginal afterwards. 
+
+<img width="982" height="582" alt="summary" src="https://github.com/user-attachments/assets/1c4213e5-583f-4013-b475-4b1a68c741c7" />
+
+The poorer performance of NCA + KNN can be explained by only 1000 neighbors being used due to it being time consuming. A higher number of neighbors tends to increase AUC so if that were to be increased a similar performance might be achieved. The embedding dimension could also be increased from 8 to achieve a higher performance result at the cost of time.
+
+Adding skip connections and batch-norm is also shown to achieve slightly worse results compared to the default MLP. 
 
 ## Citations
 [1] David Holzmüller, Léo Grinsztajn, & Ingo Steinwart. (2025). Better by Default: Strong Pre-Tuned MLPs and Boosted Trees on Tabular Data.
