@@ -134,16 +134,30 @@ This process continued until 90% of the weights were removed.
 ## Training Performance 
 
 **MLP**: 
-Plotted below is the best training run (measured by highest AUC amongst the 15 epochs) for each level of pruning. 
+
+Plotted below is the best training run (measured by highest AUC amongst the 15 epochs) for each level of pruning when using the MLP network to predict labels: 
 
 <img width="1081" height="632" alt="mlp" src="https://github.com/user-attachments/assets/1fecb4e3-f180-45dc-bfb0-0532ee8d43d5" />
 
+As you can see, there are many pruning levels which can outperform the full network, especially after only 1 epoch. 
+
+Note that the training set for this competition was ample, so 1 epoch was typically sufficient to achieve near-best AUC. 
+
+**MLP + Skip**: 
+
+Plotted below is the best training run across each level of pruning, using the updated network with skip connections:
+
+<img width="1081" height="632" alt="mlp_skip" src="https://github.com/user-attachments/assets/c5704533-5d52-47b5-a7f6-7d22f1e2c38c" />
 
 **NCA + KNN**: 
 
+Using KNNs to measure AUC is very time consuming so this plot shows the validation loss for different levels of pruning: 
+
+<img width="1081" height="632" alt="nca" src="https://github.com/user-attachments/assets/abf52b0e-49de-4805-87f8-4525aff276f6" />
+
+The increase in validation loss is most likely due to the network being overparameterized because over 200k parameters were used for a relatively simple task. 
 
 
-**MLP + Skip**: 
 
 ## Final Results 
 
