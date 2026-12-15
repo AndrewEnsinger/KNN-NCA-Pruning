@@ -89,12 +89,13 @@ $$
 p_i = \sum_{j\in C_i}p_{ij}
 $$
 
-where $$C_i$$ is the set of all indices in the dataset that share the same label as point i. 
+where $$C_i$$ is the set of all indices in the dataset that share the same label as point `i`, 
 
 $$
 C_i = \{j : y_j = y_i,\ j\neq i\}
 $$
 
+and $$p_{ij}$$ is a measure of distance between points `i` and `j` which lies between 0 and 1. 
 $$
 p_{ij} =
 \frac{\exp(-d_{ij}^2)}
