@@ -81,6 +81,11 @@ self.layer3 = nn.Sequential(nn.BatchNorm1d(latent_dim), nn.Linear(latent_dim, la
 The same embedding methodology as the previous 2 schemes. However, the original MLP with no skip connections was modified to produce an embedding vector (dimension 8 in experiments). 
 The embedding vectors were trained to minimize NCA Loss which can be described as: 
 
+$$
+p_{ij} =
+\frac{\exp(-d_{ij}^2)}
+{\sum_{k\neq i}\exp(-d_{ik}^2)}
+$$
 
 For calculating AUC, the `KNeighborsClassifier` from `sklearn` was used to predict the probability of class 1 which was then used to label each point. 
 
