@@ -79,6 +79,7 @@ self.layer3 = nn.Sequential(nn.BatchNorm1d(latent_dim), nn.Linear(latent_dim, la
 **NCA + KNN**: 
 
 The same embedding methodology as the previous 2 schemes. However, the original MLP with no skip connections was modified to produce an embedding vector (dimension 8 in experiments). 
+
 The embedding vectors were trained to maximize the NCA objective which is defined as 
 
 $$
@@ -95,11 +96,22 @@ $$
 C_i = \{j : y_j = y_i,\ j\neq i\}
 $$
 
-and $$p_{ij}$$ is a measure of distance between points `i` and `j` which lies between 0 and 1. 
+$$ p_{ij} $$ can be thought of as the probability that point `i` is the neighbor of `j` and the overall objective is to maximize for every point `i` the probability of being neighbors with points that share the same label. 
+
 $$
 p_{ij} =
 \frac{\exp(-d_{ij}^2)}
 {\sum_{k\neq i}\exp(-d_{ik}^2)}
+$$
+
+This is accomplished by learning an embedding transformation that adjusts the relative distances between observations in the embedding space:
+
+$$
+d_{ij}^2 = \|z_i-z_j\|_2^2
+$$
+
+$$
+z_i = f_\theta(x_i)
 $$
 
 For calculating AUC, the `KNeighborsClassifier` from `sklearn` was used to predict the probability of class 1 which was then used to label each point. 
