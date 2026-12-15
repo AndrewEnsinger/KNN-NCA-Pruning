@@ -133,12 +133,15 @@ This process continued until 90% of the weights were removed.
 
 ## Training Performance 
 
+**MLP**: 
+Plotted below is the best training run (measured by highest AUC amongst the 15 epochs) for each level of pruning. 
+
+<img width="1081" height="632" alt="mlp" src="https://github.com/user-attachments/assets/1fecb4e3-f180-45dc-bfb0-0532ee8d43d5" />
 
 
 **NCA + KNN**: 
 
 
-**MLP**: 
 
 **MLP + Skip**: 
 
